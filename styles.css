@@ -1,0 +1,516 @@
+/* Your Algorithm for Instagram Desktop — Scoped Styles */
+:root {
+  --igya-bg: #000000;
+  --igya-surface: #262626;
+  --igya-surface-hover: #363636;
+  --igya-border: #363636;
+  --igya-text: #f5f5f5;
+  --igya-text-muted: #a8a8a8;
+  --igya-accent: #0095f6;
+  --igya-danger: #ed4956;
+  --igya-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.ig-ya-light {
+  --igya-bg: #ffffff;
+  --igya-surface: #efefef;
+  --igya-surface-hover: #dbdbdb;
+  --igya-border: #dbdbdb;
+  --igya-text: #000000;
+  --igya-text-muted: #737373;
+}
+
+/* Horizontal Topic Bar above Explore Grid / Reels Feed */
+.ig-ya-bar-wrapper {
+  width: 100%;
+  max-width: 935px;
+  margin: 0 auto 16px auto;
+  padding: 0 12px;
+  box-sizing: border-box;
+  font-family: var(--igya-font);
+  z-index: 20;
+  position: relative;
+}
+
+.ig-ya-bar-wrapper.ig-ya-reels-mode {
+  max-width: 520px;
+  margin: 12px auto 8px auto;
+  padding: 6px 10px;
+  background: rgba(18, 18, 18, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--igya-border);
+  border-radius: 16px;
+}
+
+.ig-ya-light .ig-ya-bar-wrapper.ig-ya-reels-mode {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.ig-ya-bar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 4px 4px;
+  box-sizing: border-box;
+}
+
+.ig-ya-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.ig-ya-tune-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 9999px;
+  border: 1px solid var(--igya-border);
+  background: var(--igya-surface);
+  color: var(--igya-text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease;
+  font-family: var(--igya-font);
+}
+
+.ig-ya-tune-btn:hover {
+  background: var(--igya-surface-hover);
+}
+
+.ig-ya-tune-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ig-ya-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 9999px;
+  border: 1px solid var(--igya-border);
+  background: transparent;
+  color: var(--igya-text);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  font-family: var(--igya-font);
+}
+
+.ig-ya-chip:hover {
+  background: var(--igya-surface);
+}
+
+.ig-ya-chip.active {
+  background: var(--igya-text);
+  color: var(--igya-bg);
+  border-color: var(--igya-text);
+  font-weight: 600;
+}
+
+.ig-ya-status-pill {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: 11px;
+  color: var(--igya-text-muted);
+  padding: 0 8px;
+  white-space: nowrap;
+}
+
+/* Modal Backdrop & Sheet */
+.ig-ya-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(4px);
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  font-family: var(--igya-font);
+}
+
+.ig-ya-modal {
+  width: 100%;
+  max-width: 520px;
+  max-height: 88vh;
+  background: #121212;
+  color: #f5f5f5;
+  border: 1px solid #262626;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.ig-ya-light .ig-ya-modal {
+  background: #ffffff;
+  color: #000000;
+  border-color: #dbdbdb;
+}
+
+.ig-ya-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--igya-border);
+}
+
+.ig-ya-modal-header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ig-ya-icon-btn {
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease;
+}
+
+.ig-ya-icon-btn:hover {
+  background: var(--igya-surface);
+}
+
+.ig-ya-modal-title {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.ig-ya-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+}
+
+.ig-ya-menu-dropdown {
+  position: absolute;
+  top: 38px;
+  right: 0;
+  width: 220px;
+  background: var(--igya-surface);
+  border: 1px solid var(--igya-border);
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  z-index: 10;
+}
+
+.ig-ya-menu-item {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: var(--igya-text);
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ig-ya-menu-item:hover {
+  background: var(--igya-surface-hover);
+}
+
+.ig-ya-modal-body {
+  padding: 20px 20px 24px 20px;
+  overflow-y: auto;
+}
+
+.ig-ya-summary {
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 700;
+  margin: 0 0 24px 0;
+  letter-spacing: -0.02em;
+}
+
+.ig-ya-section {
+  margin-bottom: 24px;
+}
+
+.ig-ya-section-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 4px 0;
+}
+
+.ig-ya-section-sub {
+  font-size: 12.5px;
+  color: var(--igya-text-muted);
+  margin: 0 0 14px 0;
+}
+
+.ig-ya-pill-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Horizontal Scrollable Suggestions Carousel inside Modal */
+.ig-ya-suggestions-label {
+  font-size: 12px;
+  color: var(--igya-text-muted);
+  margin: 14px 0 6px 0;
+}
+
+.ig-ya-suggestions-carousel {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 4px 2px 6px 2px;
+  box-sizing: border-box;
+  cursor: grab;
+}
+
+.ig-ya-suggestions-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.ig-ya-suggestions-carousel .ig-ya-pill {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.ig-ya-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 9999px;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+  font-family: var(--igya-font);
+}
+
+.ig-ya-pill:active {
+  transform: scale(0.97);
+}
+
+.ig-ya-pill-solid {
+  background: var(--igya-surface);
+  color: var(--igya-text);
+}
+
+.ig-ya-pill-solid:hover {
+  background: var(--igya-surface-hover);
+}
+
+.ig-ya-pill-outline {
+  background: transparent;
+  color: var(--igya-text);
+  border-color: var(--igya-border);
+}
+
+.ig-ya-pill-outline:hover {
+  background: var(--igya-surface);
+}
+
+.ig-ya-pill-less {
+  background: rgba(237, 73, 86, 0.14);
+  color: #ff7b85;
+  border-color: rgba(237, 73, 86, 0.35);
+}
+
+.ig-ya-pill-less:hover {
+  background: rgba(237, 73, 86, 0.24);
+}
+
+.ig-ya-inline-add {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.ig-ya-input {
+  flex: 1;
+  background: var(--igya-surface);
+  border: 1px solid var(--igya-border);
+  color: var(--igya-text);
+  border-radius: 9999px;
+  padding: 8px 14px;
+  font-size: 13.5px;
+  outline: none;
+  font-family: var(--igya-font);
+}
+
+.ig-ya-input:focus {
+  border-color: var(--igya-accent);
+}
+
+.ig-ya-submit-btn {
+  background: var(--igya-accent);
+  color: #fff;
+  border: none;
+  border-radius: 9999px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ig-ya-popover {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: var(--igya-surface);
+  border: 1px solid var(--igya-border);
+  border-radius: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.ig-ya-popover-btn {
+  background: var(--igya-surface-hover);
+  color: var(--igya-text);
+  border: none;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ig-ya-popover-btn.danger {
+  color: #ff7b85;
+}
+
+.ig-ya-footer-note {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--igya-border);
+  font-size: 11.5px;
+  color: var(--igya-text-muted);
+  line-height: 1.45;
+}
+
+/* Feed Filtering Effects */
+.ig-ya-item-hidden {
+  display: none !important;
+}
+
+.ig-ya-item-blurred {
+  position: relative !important;
+}
+
+.ig-ya-item-blurred > *:not(.ig-ya-mute-overlay) {
+  filter: blur(18px) brightness(0.4) !important;
+  pointer-events: none !important;
+}
+
+.ig-ya-mute-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  text-align: center;
+  color: #fff;
+  font-family: var(--igya-font);
+  font-size: 12px;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.ig-ya-mute-overlay button {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 9999px;
+  padding: 5px 12px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ig-ya-item-boosted {
+  outline: 2px solid rgba(0, 149, 246, 0.65) !important;
+  outline-offset: -2px;
+  position: relative;
+}
+
+.ig-ya-boost-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 12;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 9999px;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--igya-font);
+  pointer-events: none;
+}
+
+.ig-ya-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #262626;
+  color: #f5f5f5;
+  border: 1px solid #363636;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-family: var(--igya-font);
+  z-index: 1000000;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}

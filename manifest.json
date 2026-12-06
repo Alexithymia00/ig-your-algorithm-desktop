@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Your Algorithm for Instagram Desktop",
+  "version": "1.0.0",
+  "description": "Brings Instagram mobile's 'Your algorithm' topic customization bar and preference controls to Instagram Desktop (/explore and /reels).",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["https://www.instagram.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.instagram.com/*"],
+      "css": ["styles.css"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Your Algorithm Controls"
+  }
+}
